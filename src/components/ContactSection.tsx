@@ -80,24 +80,28 @@ export default function ContactSection({ onStartProject }: ContactSectionProps) 
             </button>
           </div>
 
-          <a
-            href={STUDIO_CONTACT.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex flex-col items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#111116] p-6 transition-colors hover:border-[#ff5c00]/55"
-          >
+          <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#111116] p-6 transition-colors hover:border-[#ff5c00]/55">
             <Instagram size={22} className="text-[#ff8c38]" />
-            <span className="text-xs text-[#9a9188]">اینستاگرام</span>
-            <span
+            <span className="text-xs text-[#9a9188]">آدرس پیج اینستاگرام</span>
+            <a
+              href={STUDIO_CONTACT.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               dir="ltr"
-              className="font-display text-base font-semibold text-[#f5efe8] transition-colors group-hover:text-[#ff8c38]"
+              className="font-display text-base font-semibold text-[#f5efe8] transition-colors hover:text-[#ff8c38]"
             >
               {STUDIO_CONTACT.instagramHandle}
-            </span>
-            <span className="text-xs font-medium text-[#b4aaa0] transition-colors group-hover:text-[#f5efe8]">
-              مشاهده صفحه رسمی ←
-            </span>
-          </a>
+            </a>
+            <a
+              href={STUDIO_CONTACT.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              dir="ltr"
+              className="font-display text-xs text-[#b4aaa0] transition-colors hover:text-[#f5efe8]"
+            >
+              instagram.com/daxo_studio
+            </a>
+          </div>
         </div>
 
         {/* Action Buttons */}
