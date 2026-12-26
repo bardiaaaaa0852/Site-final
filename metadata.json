@@ -1,0 +1,6 @@
+{
+  "name": "DAXO Studio",
+  "description": "وب‌سایت رسمی DAXO Studio — استودیو خلاقیت، تولید تصویر با هوش مصنوعی، تبلیغات سه‌بعدی CGI، موشن گرافیک و معرفی اپلیکیشن DAXO Prompt",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,190 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-obsidian: #070708;
+  --bg-charcoal: #101013;
+  --bg-surface: #15151a;
+  --border-subtle: rgba(245, 239, 232, 0.09);
+  --border-strong: rgba(255, 92, 0, 0.42);
+  --accent-orange: #ff5c00;
+  --accent-amber: #ff8c38;
+  --text-cream: #f5efe8;
+  --text-soft: #d9cfc4;
+  --text-muted: #9a9188;
+}
+
+@layer base {
+  html {
+    font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-obsidian);
+    color: var(--text-cream);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-cream);
+    overflow-x: hidden;
+    letter-spacing: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-orange);
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: "Outfit", "Vazirmatn", system-ui, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070708;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #26262d;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff5c00;
+}
+
+/* Scroll-triggered reveal transitions (compositor-only) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.95) translate3d(0, 18px, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-scale.is-visible {
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+}
+
+/* Subtle cinema light sweep on cards */
+.cinema-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.cinema-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 110, 28, 0.1) 48%,
+    rgba(255, 190, 130, 0.14) 50%,
+    rgba(255, 110, 28, 0.08) 52%,
+    transparent 80%
+  );
+  transform: translate3d(130%, 0, 0);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cinema-sheen:hover::after {
+  transform: translate3d(-130%, 0, 0);
+}
+
+/* Continuous RTL editorial marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Gentle 3D float for product mockup and accents */
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotateY(-12deg) rotateX(6deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotateY(-6deg) rotateX(3deg);
+  }
+}
+
+.phone-float-3d {
+  transform-style: preserve-3d;
+  animation: float-gentle 7.5s ease-in-out infinite;
+}
+
+/* Subtle geometric grid backdrop */
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(245, 239, 232, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 239, 232, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Respect reduced motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .animate-marquee,
+  .phone-float-3d {
+    animation: none !important;
+  }
+
+  .cinema-sheen::after {
+    display: none;
+  }
+}
