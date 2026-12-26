@@ -62,8 +62,8 @@ export interface PromptOption {
 
 export const STUDIO_CONTACT = {
   email: 'bardiaaaaa0852@gmail.com',
-  instagramHandle: '@daxo_studii',
-  instagramUrl: 'https://www.instagram.com/daxo_studii/',
+  instagramHandle: '@daxo_studio',
+  instagramUrl: 'https://www.instagram.com/daxo_studio/',
   purchaseSubject: 'DAXO Prompt Purchase Request',
 };
 
